@@ -1086,54 +1086,56 @@ select:focus-visible {
 }
 
 .sale-card {
-  display: flex;
-  min-height: 190px;
-  flex-direction: column;
-  padding: 20px 21px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e1e7eb;
+  border-radius: 11px;
   background: #fff;
+  box-shadow: 0 8px 24px rgba(24, 51, 74, 0.055);
+  transition: box-shadow 180ms ease, transform 180ms ease;
 }
 
-.sale-card-top {
+.sale-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.sale-image {
+  background:
+    radial-gradient(circle at 75% 22%, rgba(255, 255, 255, 0.8), transparent 30%),
+    linear-gradient(135deg, #e5eef3, #d2e1e9);
+}
+
+.sale-placeholder {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-.sale-status,
-.sale-role {
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  color: #647988;
   font-size: 0.68rem;
   font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.sale-status {
+.sale-placeholder-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgba(100, 121, 136, 0.35);
+  border-radius: 50%;
+  color: #7893a3;
+  font-size: 1.65rem;
+}
+
+.sale-content > .sale-role {
+  justify-content: flex-start;
   color: var(--blue-dark);
-  letter-spacing: 0.1em;
-}
-
-.sale-role {
-  color: var(--muted);
-}
-
-.sale-price {
-  color: var(--navy);
-  font-size: 1.45rem;
-  line-height: 1.25;
-}
-
-.sale-card h3 {
-  margin: 7px 0 4px;
-  color: var(--navy);
-  font-size: 1rem;
-}
-
-.sale-card > p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.77rem;
+  font-size: 0.7rem;
+  font-weight: 800;
 }
 
 .sales-note {

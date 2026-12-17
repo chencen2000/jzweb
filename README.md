@@ -9,7 +9,7 @@
 
 本项目是从原 WordPress/Flywheel 网站导出的静态版本。仓库包含 HTML 页面、Divi 主题和部分插件资源，以及 `wp-content/uploads` 中的图片。页面可以由 GitHub Pages 直接托管，但仓库本身不运行 WordPress、PHP 或数据库。
 
-页面入口是根目录的 `index.html`；其他页面以目录形式保存，例如 `contact/index.html`。目前共有 24 个静态 HTML 页面。主页展示 Jean Zhu 的简介、服务范围、社区、客户评价、视频和联系信息，样式与交互分别位于 `newpage/newpage.css` 和 `newpage/newpage.js`。旧的 `newpage/` 地址会跳转到主页。`static-site.css` 是原静态导出页面共用的样式。
+页面入口是根目录的 `index.html`；其他页面以目录形式保存，例如 `contact/index.html`。目前共有 19 个静态 HTML 页面。主页展示 Jean Zhu 的简介、服务范围、社区、客户评价、视频和联系信息，样式与交互分别位于 `newpage/newpage.css` 和 `newpage/newpage.js`。旧的 `newpage/` 地址会跳转到主页。`static-site.css` 是原静态导出页面共用的样式。
 
 ## 显示异常分析
 

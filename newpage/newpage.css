@@ -1105,32 +1105,6 @@ select:focus-visible {
     linear-gradient(135deg, #e5eef3, #d2e1e9);
 }
 
-.sale-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 8px;
-  color: #647988;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.sale-placeholder-icon {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border: 1px solid rgba(100, 121, 136, 0.35);
-  border-radius: 50%;
-  color: #7893a3;
-  font-size: 1.65rem;
-}
-
 .sale-content > .sale-role {
   justify-content: flex-start;
   color: var(--blue-dark);

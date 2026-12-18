@@ -1115,7 +1115,7 @@ select:focus-visible {
 .sales-note {
   margin: 18px 0 0;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   text-align: center;
 }
 
@@ -1293,6 +1293,52 @@ select:focus-visible {
 
 .footer-bottom span span {
   padding-inline: 3px;
+}
+
+.idx-disclosure {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 18px 24px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: #122a3d;
+  color: #d1dce4;
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.idx-disclosure img {
+  width: 170px;
+  height: auto;
+  background: #fff;
+}
+
+.idx-disclosure p {
+  margin: 0;
+}
+
+.idx-disclosure .idx-brokerage {
+  color: #fff;
+  font-weight: 700;
+}
+
+.listing-attribution {
+  margin-block: 24px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--cream);
+}
+
+.listing-attribution h2 {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-size: 1.15rem;
+}
+
+.listing-attribution p {
+  margin: 4px 0;
+  color: var(--ink);
 }
 
 @media (max-width: 980px) {

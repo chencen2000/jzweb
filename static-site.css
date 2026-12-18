@@ -498,6 +498,34 @@ ul.et-menu .sub-menu a:hover {
   color: #fff;
 }
 
+.idx-disclosure {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  max-width: 1120px;
+  margin: 18px auto 0;
+  padding: 18px 24px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--site-navy);
+  color: #fff;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.idx-disclosure img {
+  width: 170px;
+  height: auto;
+  background: #fff;
+}
+
+.idx-disclosure p {
+  margin: 0;
+}
+
+.idx-disclosure .idx-brokerage {
+  font-weight: 700;
+}
+
 @media (max-width: 900px) {
   .et_pb_section_1_tb_header .et_pb_row {
     display: block;

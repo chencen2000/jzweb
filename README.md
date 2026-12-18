@@ -29,7 +29,7 @@
 
 IDX 页面需要清晰展示所属公司和经纪人 CA DRE#、Bay East 指定标识与免责声明，以及每条房源的挂牌经纪人姓名、挂牌公司和电话或邮箱。页面页脚已加入公司/执照披露；静态 IDX 页面展示 Bay East 官方标识和免责声明。新房源详情可从 `newpage/listing-detail-template.html` 复制模板，并将三个 `{{...}}` 字段替换为房源实际数据。
 
-免责声明文案和标识依据 [Bay East IDX Services](https://bayeast.org/idxservices/) 页面。`Data last updated at` 保留 Bay East 要求的日期时间占位符。当前仓库没有房源入库或同步脚本；接入该流程时，应只在数据库写入成功后更新该字段，使用实际数据更新时间（含时区），不能在页面加载时用当前时间代替。当前搜索文案使用 “Home Search” / “Featured Listings”，不使用 “MLS” 作为功能名称。
+免责声明文案和标识依据 [Bay East IDX Services](https://bayeast.org/idxservices/) 页面。`Data last updated at` 初始保留占位符；`scripts/update_idx_timestamp.py` 可将 IDX 页面及详情模板的时间戳更新为带本地时区的 ISO 8601 时间。同步程序应且只能在房源数据事务成功提交后调用 `python scripts/update_idx_timestamp.py --import-succeeded`；该命令要求显式确认导入成功。仓库当前没有房源入库/同步程序，因此此钩子尚未连接到真实导入流程，也不能在导入失败时调用。当前搜索文案使用 “Home Search” / “Featured Listings”，不使用 “MLS” 作为功能名称。
 
 修改页面时建议检查这些链接和功能，避免静态网页显示正常但点击后无法使用。
 

@@ -110,6 +110,22 @@ img {
   margin-bottom: 0;
 }
 
+.seller-intro {
+  display: flow-root;
+}
+
+.seller-portrait {
+  float: right;
+  width: min(24%, 180px);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  margin: 0 0 16px 28px;
+  border-radius: 90px 90px 10px 10px;
+  box-shadow: var(--site-shadow);
+}
+
 .et_pb_text_inner h1,
 .et_pb_text_inner h2,
 .et_pb_text_inner h3 {
@@ -119,6 +135,15 @@ img {
 
 .et_pb_text_inner h1 {
   font-size: clamp(1.75rem, 3vw, 2.6rem);
+}
+
+.et_pb_text_inner .seller-page-title {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-align: center;
 }
 
 .et_pb_image img {
@@ -580,6 +605,11 @@ ul.et-menu .sub-menu a:hover {
 @media (max-width: 680px) {
   body {
     font-size: 15px;
+  }
+
+  .seller-portrait {
+    width: min(35%, 120px);
+    margin: 0 0 12px 16px;
   }
 
   .et_pb_section {

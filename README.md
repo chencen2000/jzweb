@@ -11,6 +11,19 @@
 
 页面入口是根目录的 `index.html`；其他页面以目录形式保存，例如 `contact/index.html`。目前共有 19 个静态 HTML 页面。主页展示 Jean Zhu 的简介、服务范围、社区、客户评价、视频和联系信息，样式与交互分别位于 `newpage/newpage.css` 和 `newpage/newpage.js`。旧的 `newpage/` 地址会跳转到主页。`static-site.css` 是原静态导出页面共用的样式。
 
+## 静态资源版本管理
+
+GitHub Pages 从分支发布时由 Jekyll 将页面中的 `{{ site.github.build_revision }}` 替换为当前部署的 Git 提交号。首页、Home Search 和旧版静态页面中的站内 CSS、JavaScript（包括 config.js）统一使用这个版本号。发布新提交后，访客获取新版 HTML 时会请求新的资源 URL。已有浏览器标签和缓存中的旧 HTML 不会被主动刷新。
+
+新增 HTML 页面时，保留首页开头的三行 Jekyll front matter。新增站内资源时参照以下写法，已有查询参数的链接使用 `&amp;v=` 追加版本。第三方链接以及仓库中缺失的旧 WordPress 资源不参与版本管理。
+
+```html
+<link rel="stylesheet" href="newpage/newpage.css?v={{ site.github.build_revision }}">
+<script src="config.js?v={{ site.github.build_revision }}" defer></script>
+```
+
+本机请使用 `python scripts/preview_idx.py` 预览。脚本会去掉页面头部的构建标记，用 preview 代替版本并禁用本地缓存。直接双击 HTML 或使用普通静态服务器不会处理模板。
+
 ## Home Search 后端联调
 
 首页的 Find Your Dream Home 搜索栏通过 GET 将 city、minPrice、maxPrice、beds 和 baths 传到 Home Search，结果页回填条件并自动查询。首页导航的 Home Search 打开 `home-search/`。页面从根目录 [config.js](config.js) 读取 `window.APP_CONFIG.API_BASE_URL`，列表和详情共用此配置。请求使用 `GET /api/listings` 和 `GET /api/listings/{ListingKey}`，支持城市精确匹配、美元总价范围、最低卧室数和卫浴数、排序、分页及详情。现有后端处理城市、最高价和卧室数。指定最低价或卫浴数时，演示页面按每批 100 条读取后端匹配结果，补充过滤后再分页。正式大数据源上线前应将这两个条件移至后端。首页的视频看房筛选和 Featured Listings 保持独立。模拟房源插图来自 idxservice 的 frontend/public/art。

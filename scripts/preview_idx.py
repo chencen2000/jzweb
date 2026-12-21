@@ -1,6 +1,7 @@
 """Loopback-only jzweb preview with an API proxy to the local SSH tunnel."""
 import argparse
 import http.client
+import io
 import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -29,7 +30,25 @@ class Preview(SimpleHTTPRequestHandler):
             return self.send_error(404)
         if path.startswith("/scripts/") or path.endswith((".md", ".py")):
             return self.send_error(404)
+        # Render the two GitHub Pages conventions used by our HTML locally.
+        page = Path(self.translate_path(self.path))
+        if page.is_dir() and path.endswith("/"):
+            page = page / "index.html"
+        if page.suffix == ".html" and page.is_file() and ROOT in page.resolve().parents:
+            html = page.read_text(encoding="utf-8")
+            html = html.removeprefix("---\nlayout: null\n---\n")
+            body = html.replace("{{ site.github.build_revision }}", "preview").encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            return io.BytesIO(body)
         return super().send_head()
+
+    def end_headers(self):
+        if not self.path.startswith("/api/"):
+            self.send_header("Cache-Control", "no-store")
+        super().end_headers()
 
     def do_GET(self):
         url = urlsplit(self.path)

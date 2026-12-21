@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -10,12 +13,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../newpage/newpage.css">
-  <script src="../newpage/navigation.js" defer></script>
-  <link rel="stylesheet" href="search.css">
-  <script src="fields.js" defer></script>
-  <script src="../config.js" defer></script>
-  <script src="search.js" defer></script>
+  <link rel="stylesheet" href="../newpage/newpage.css?v={{ site.github.build_revision }}">
+  <script src="../newpage/navigation.js?v={{ site.github.build_revision }}" defer></script>
+  <link rel="stylesheet" href="search.css?v={{ site.github.build_revision }}">
+  <script src="fields.js?v={{ site.github.build_revision }}" defer></script>
+  <script src="../config.js?v={{ site.github.build_revision }}" defer></script>
+  <script src="search.js?v={{ site.github.build_revision }}" defer></script>
 </head>
 <body>
   <header class="site-header" data-header>

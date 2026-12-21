@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="newpage/newpage.css">
   <script src="newpage/navigation.js" defer></script>
+  <script src="home-search/fields.js" defer></script>
   <script src="newpage/newpage.js" defer></script>
 </head>
 <body>
@@ -44,11 +45,44 @@
   </header>
 
   <main id="top">
+    <section class="property-hero" aria-labelledby="property-title">
+      <div class="page-width">
+        <h1 id="property-title">Find Your Dream Home</h1>
+        <form class="property-bar" action="home-search/" method="get" role="search" aria-label="Home Search" data-property-search>
+          <input type="search" name="city" list="cities" maxlength="80" placeholder="Enter a city, e.g. San Ramon" aria-label="City">
+          <input type="number" name="minPrice" list="prices" min="0" max="99999999999" placeholder="Min Price" inputmode="numeric" aria-label="Minimum price in dollars">
+          <input type="number" name="maxPrice" list="prices" min="0" max="99999999999" placeholder="Max Price" inputmode="numeric" aria-label="Maximum price in dollars">
+          <select name="beds" aria-label="Minimum bedrooms">
+            <option value="">Beds</option><option value="1">1+</option><option value="2">2+</option>
+            <option value="3">3+</option><option value="4">4+</option><option value="5">5+</option>
+          </select>
+          <select name="baths" aria-label="Minimum bathrooms">
+            <option value="">Baths</option><option value="1">1+</option><option value="2">2+</option>
+            <option value="3">3+</option><option value="4">4+</option><option value="5">5+</option>
+          </select>
+          <button type="submit">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            Search
+          </button>
+        </form>
+        <datalist id="cities">
+          <option>Alameda</option><option>Berkeley</option><option>Danville</option><option>Dublin</option>
+          <option>Fremont</option><option>Livermore</option><option>Oakland</option><option>Pleasanton</option><option>San Ramon</option>
+        </datalist>
+        <datalist id="prices">
+          <option value="500000">$500,000</option><option value="750000">$750,000</option>
+          <option value="900000">$900,000</option><option value="1000000">$1,000,000</option>
+          <option value="1250000">$1,250,000</option><option value="1500000">$1,500,000</option>
+          <option value="2000000">$2,000,000</option><option value="3000000">$3,000,000</option>
+        </datalist>
+      </div>
+    </section>
+
     <section class="hero">
       <div class="hero-main page-width">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> REALTOR® · PLEASANTON, CA</p>
-          <h1>Jean Zhu | <span>Tri-Valley Real Estate Broker &amp; Listing Specialist</span></h1>
+          <h2>Jean Zhu | <span>Tri-Valley Real Estate Broker &amp; Listing Specialist</span></h2>
           <p class="hero-intro">I help homeowners sell in San Ramon, Dublin, Pleasanton, Danville, and Livermore. From deciding what to update before listing to pricing, marketing, and negotiating offers, I’ll help you build a plan around your home, your budget, and your timeline. I work with clients in English and Mandarin Chinese.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#contact">Schedule a Seller Consultation <span aria-hidden="true">↗</span></a>
@@ -71,28 +105,6 @@
           </div>
           <div class="photo-badge"><span aria-hidden="true">✦</span> Research. Care. Clear guidance.</div>
         </div>
-      </div>
-
-      <div class="search-wrap page-width">
-        <form class="search-card" data-tour-search>
-          <div class="search-copy">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <span><strong>Explore home tours</strong><small>Choose a featured community</small></span>
-          </div>
-          <label class="search-field">
-            <span>COMMUNITY</span>
-            <select name="community" aria-label="Choose a community">
-              <option value="all">All East Bay communities</option>
-              <option value="San Ramon">San Ramon</option>
-              <option value="Danville">Danville</option>
-              <option value="Dublin">Dublin</option>
-              <option value="Pleasanton">Pleasanton</option>
-              <option value="Livermore">Livermore</option>
-              <option value="Fremont">Fremont</option>
-            </select>
-          </label>
-          <button class="button button-primary search-button" type="submit">Find home tours <span aria-hidden="true">→</span></button>
-        </form>
       </div>
     </section>
 
@@ -189,6 +201,28 @@
             <p>Take a closer look at homes and neighborhoods around the East Bay.</p>
           </div>
           <a class="button button-outline" href="https://www.youtube.com/channel/UCWSY4IqJNoxXIfXlr3eiqhw?view_as=subscriber" target="_blank" rel="noopener noreferrer">Visit Jean's channel <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="search-wrap">
+          <form class="search-card" data-tour-search>
+            <div class="search-copy">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <span><strong>Explore home tours</strong><small>Choose a featured community</small></span>
+            </div>
+            <label class="search-field">
+              <span>COMMUNITY</span>
+              <select name="community" aria-label="Choose a community">
+                <option value="all">All East Bay communities</option>
+                <option value="San Ramon">San Ramon</option>
+                <option value="Danville">Danville</option>
+                <option value="Dublin">Dublin</option>
+                <option value="Pleasanton">Pleasanton</option>
+                <option value="Livermore">Livermore</option>
+                <option value="Fremont">Fremont</option>
+              </select>
+            </label>
+            <button class="button button-primary search-button" type="submit">Find home tours <span aria-hidden="true">→</span></button>
+          </form>
         </div>
 
         <p class="tour-status" role="status" aria-live="polite" data-tour-status hidden></p>

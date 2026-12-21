@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../newpage/newpage.css">
   <script src="../newpage/navigation.js" defer></script>
   <link rel="stylesheet" href="search.css">
+  <script src="fields.js" defer></script>
   <script src="search.js" defer></script>
 </head>
 <body>
@@ -52,14 +53,19 @@
       </div>
       <span class="demo" hidden>Demo listings · Not for sale</span>
     </div>
-    <form id="filters">
+    <form id="filters" data-property-search>
       <label>City<input name="city" type="search" placeholder="All cities" list="cities" maxlength="80"></label>
       <datalist id="cities">
         <option>Alameda</option><option>Berkeley</option><option>Danville</option><option>Dublin</option>
         <option>Fremont</option><option>Livermore</option><option>Oakland</option><option>Pleasanton</option><option>San Ramon</option>
       </datalist>
+      <label>Minimum price ($)<input type="number" name="minPrice" placeholder="Any price" min="0" max="99999999999" inputmode="numeric"></label>
       <label>Maximum price ($)<input type="number" name="maxPrice" placeholder="Any price" min="0" max="99999999999" inputmode="numeric"></label>
       <label>Bedrooms<select name="beds">
+        <option value="">Any number</option><option value="1">1+</option><option value="2">2+</option>
+        <option value="3">3+</option><option value="4">4+</option><option value="5">5+</option>
+      </select></label>
+      <label>Bathrooms<select name="baths">
         <option value="">Any number</option><option value="1">1+</option><option value="2">2+</option>
         <option value="3">3+</option><option value="4">4+</option><option value="5">5+</option>
       </select></label>

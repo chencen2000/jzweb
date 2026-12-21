@@ -89,6 +89,35 @@ async function showDetails(key) {
 
 dialog.addEventListener("close", () => detailRequest?.abort());
 
+// The current API filters by city, maximum price and bedrooms. Apply the
+// other two constraints before slicing the matching results into UI pages.
+async function matchingHomes(params, signal) {
+  if (!params.has("minPrice") && !params.has("baths")) {
+    return readAPI("?" + params, signal);
+  }
+  const minPrice = Number(params.get("minPrice"));
+  const baths = Number(params.get("baths"));
+  const start = Number(params.get("offset"));
+  params.delete("minPrice");
+  params.delete("baths");
+  params.set("limit", "100");
+  const matches = [];
+  let data;
+  let received = 0;
+  do {
+    params.set("offset", received);
+    data = await readAPI("?" + params, signal);
+    if (!data.items.length && received < data.total) throw new Error("Incomplete listings");
+    received += data.items.length;
+    for (const item of data.items) {
+      if (minPrice && !(item.ListPrice >= minPrice)) continue;
+      if (baths && !(item.BathroomsTotalInteger >= baths)) continue;
+      matches.push(item);
+    }
+  } while (received < data.total);
+  return { ...data, total: matches.length, items: matches.slice(start, start + pageSize) };
+}
+
 async function load(scroll = false) {
   request?.abort();
   request = new AbortController();
@@ -105,7 +134,7 @@ async function load(scroll = false) {
   updated.removeAttribute("datetime");
   updated.textContent = "unavailable";
   try {
-    const data = await readAPI("?" + params, request.signal);
+    const data = await matchingHomes(params, request.signal);
     if (!Array.isArray(data.items) || !Number.isInteger(data.total)) throw new Error("Invalid response");
     find(".demo").hidden = !data.local;
     if (!data.updated) throw new Error("Waiting for sync");
@@ -145,23 +174,32 @@ async function load(scroll = false) {
   }
 }
 
+function applyFilters(queryFields = new FormData(filters)) {
+  activeQuery = new URLSearchParams(queryFields);
+  const query = activeQuery.toString();
+  history.replaceState(null, "", location.pathname + (query ? "?" + query : ""));
+  offset = 0;
+  load();
+}
+
 filters.addEventListener("submit", event => {
   event.preventDefault();
-  activeQuery = new URLSearchParams();
-  for (const [name, value] of new FormData(filters)) {
-    if (value.trim()) activeQuery.set(name, value.trim());
-  }
-  offset = 0;
-  load();
+  applyFilters();
 });
 filters.addEventListener("reset", () => {
-  activeQuery = new URLSearchParams();
   find("#sort").value = "recent";
-  offset = 0;
-  load();
+  applyFilters([]);
 });
 find("#sort").onchange = () => { offset = 0; load(); };
 find("#retry").onclick = () => load();
 find("#prev").onclick = () => { offset -= pageSize; load(true); };
 find("#next").onclick = () => { offset += pageSize; load(true); };
-load();
+
+const initial = new URLSearchParams(location.search);
+for (const field of filters.querySelectorAll("input, select")) {
+  field.value = (initial.get(field.name) || "").trim().slice(0, 80);
+  if (!field.value || !field.validity.valid) field.value = "";
+}
+checkPrices();
+if (filters.reportValidity()) applyFilters();
+else find("#count").textContent = "Check your price range";

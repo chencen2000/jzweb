@@ -13,7 +13,7 @@
 
 ## Home Search 后端联调
 
-首页导航的 Home Search 打开 `home-search/`。页面使用同源的 `GET /api/listings` 和 `GET /api/listings/{ListingKey}`，支持城市精确匹配、最高美元总价、最低卧室数、排序、分页及详情。首页的视频看房筛选和 Featured Listings 保持独立。模拟房源插图来自 idxservice 的 frontend/public/art。
+首页的 Find Your Dream Home 搜索栏通过 GET 将 city、minPrice、maxPrice、beds 和 baths 传到 Home Search，结果页回填条件并自动查询。首页导航的 Home Search 打开 `home-search/`。页面使用同源的 `GET /api/listings` 和 `GET /api/listings/{ListingKey}`，支持城市精确匹配、美元总价范围、最低卧室数和卫浴数、排序、分页及详情。现有后端处理城市、最高价和卧室数。指定最低价或卫浴数时，演示页面按每批 100 条读取后端匹配结果，补充过滤后再分页。正式大数据源上线前应将这两个条件移至后端。首页的视频看房筛选和 Featured Listings 保持独立。模拟房源插图来自 idxservice 的 frontend/public/art。
 
 1. 保持到 Ubuntu 后端的 SSH 隧道连接，在本机将 18000 转发到服务器的 127.0.0.1:8000。例如 `ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18000:127.0.0.1:8000 USER@SERVER`。若隧道已在运行，可跳过此步。
 2. 在项目根目录执行 `python scripts/preview_idx.py`（Python 3.9+）。若要连接本机的开发后端，改用 `python scripts/preview_idx.py --api-port 8000`。

@@ -17,7 +17,15 @@ let request;
 let detailRequest;
 
 async function readAPI(path, signal) {
-  const response = await fetch("/api/listings" + path, {
+  const base = new URL(window.APP_CONFIG.API_BASE_URL || location.origin);
+  const loopback = host => ["localhost", "127.0.0.1", "[::1]"].includes(host);
+  // The local preview proxies the SSH tunnel so the browser never needs CORS there.
+  if (loopback(base.hostname)) {
+    if (!loopback(location.hostname)) throw new Error("Local API disabled on public sites");
+    base.host = location.host;
+    base.protocol = location.protocol;
+  }
+  const response = await fetch(new URL("/api/listings" + path, base), {
     signal, cache: "no-store", headers: { Accept: "application/json" }
   });
   if (!response.ok) throw new Error(String(response.status));

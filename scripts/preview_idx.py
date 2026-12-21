@@ -1,11 +1,19 @@
 """Loopback-only jzweb preview with an API proxy to the local SSH tunnel."""
 import argparse
 import http.client
+import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def configured_port():
+    # Only forward to the local tunnel. Remote HTTPS APIs are called by the browser.
+    config = (ROOT / "config.js").read_text(encoding="utf-8")
+    match = re.search(r"""API_BASE_URL\s*:\s*["']http://(?:localhost|127\.0\.0\.1):(\d+)/?["']""", config)
+    return int(match.group(1)) if match else None
 
 
 class Preview(SimpleHTTPRequestHandler):
@@ -27,7 +35,10 @@ class Preview(SimpleHTTPRequestHandler):
         url = urlsplit(self.path)
         if url.path != "/api/listings" and not url.path.startswith("/api/listings/"):
             return super().do_GET()
-        conn = http.client.HTTPConnection("127.0.0.1", self.server.api_port, timeout=8)
+        port = self.server.api_port or configured_port()
+        if not port:
+            return self.send_error(503, "Local API proxy disabled")
+        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=8)
         try:
             target = url.path + ("?" + url.query if url.query else "")
             conn.request("GET", target, headers={"Accept": "application/json"})
@@ -48,7 +59,7 @@ class Preview(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--api-port", type=int, default=18000)
+    parser.add_argument("--api-port", type=int, help="Override the local port in config.js")
     parser.add_argument("--port", type=int, default=8180)
     args = parser.parse_args()
     with ThreadingHTTPServer(("127.0.0.1", args.port), Preview) as server:

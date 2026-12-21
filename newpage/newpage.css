@@ -1391,7 +1391,9 @@ select:focus-visible {
   .header-inner {
     min-height: 72px;
   }
+}
 
+@media (max-width: 960px) {
   .nav-toggle {
     display: block;
     cursor: pointer;
@@ -1438,7 +1440,9 @@ select:focus-visible {
   .nav-toggle[aria-expanded="true"] span:last-child {
     transform: translateY(-6px) rotate(-45deg);
   }
+}
 
+@media (max-width: 760px) {
   .hero-main {
     min-height: auto;
     grid-template-columns: 1fr;

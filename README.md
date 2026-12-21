@@ -11,6 +11,18 @@
 
 页面入口是根目录的 `index.html`；其他页面以目录形式保存，例如 `contact/index.html`。目前共有 19 个静态 HTML 页面。主页展示 Jean Zhu 的简介、服务范围、社区、客户评价、视频和联系信息，样式与交互分别位于 `newpage/newpage.css` 和 `newpage/newpage.js`。旧的 `newpage/` 地址会跳转到主页。`static-site.css` 是原静态导出页面共用的样式。
 
+## Home Search 后端联调
+
+首页导航的 Home Search 打开 `home-search/`。页面使用同源的 `GET /api/listings` 和 `GET /api/listings/{ListingKey}`，支持城市精确匹配、最高美元总价、最低卧室数、排序、分页及详情。首页的视频看房筛选和 Featured Listings 保持独立。模拟房源插图来自 idxservice 的 frontend/public/art。
+
+1. 保持到 Ubuntu 后端的 SSH 隧道连接，在本机将 18000 转发到服务器的 127.0.0.1:8000。例如 `ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18000:127.0.0.1:8000 USER@SERVER`。若隧道已在运行，可跳过此步。
+2. 在项目根目录执行 `python scripts/preview_idx.py`（Python 3.9+）。若要连接本机的开发后端，改用 `python scripts/preview_idx.py --api-port 8000`。
+3. 打开 [本地搜索页](http://127.0.0.1:8180/home-search/)。默认模拟数据共 10 条可展示房源。按 Oakland、最高 900000、至少 3 卧查询应显示 DEMO101。Ctrl+C 停止预览。
+
+该预览脚本仅在本机运行。GitHub Pages 只提供静态文件，公开站点需要在同域 HTTPS 入口将 /api/listings 及其详情路径反向代理到获准的后端。不要把 SSH 凭证、上游令牌或私有服务地址写入浏览器代码。联调阶段请勿公开发布模拟房源。
+
+Home Search 以列表响应的 updated 显示最近成功同步时间。即使同步失败，也只显示上次成功的时间。静态页面的更新时间脚本不参与在线查询。
+
 ## 显示异常分析
 
 原页面由 Divi 页面构建器生成，HTML 会引用 `wp-content/et-cache/` 下的页面专属 CSS。该缓存目录没有包含在当前仓库中，因此这些样式请求会失败。HTML 中的回退逻辑又会请求 WordPress 动态接口；GitHub Pages 不提供 PHP/WordPress 运行环境，无法生成这些样式。结果是页面内容仍在，但布局容易错位并出现大块空白。

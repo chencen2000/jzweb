@@ -1,8 +1,5 @@
 "use strict";
 
-const header = document.querySelector("[data-header]");
-const navbar = document.querySelector("[data-navbar]");
-const navToggler = document.querySelector("[data-nav-toggler]");
 const searchForm = document.querySelector("[data-tour-search]");
 const communitySelect = searchForm.querySelector('select[name="community"]');
 const tourCards = Array.from(document.querySelectorAll("[data-tour-card]"));
@@ -44,25 +41,3 @@ document.querySelectorAll("[data-community-filter]").forEach((button) => {
     toursSection.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
-
-navToggler.addEventListener("click", () => {
-  const isOpen = navToggler.getAttribute("aria-expanded") === "true";
-  navToggler.setAttribute("aria-expanded", String(!isOpen));
-  navToggler.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-  navbar.classList.toggle("is-open", !isOpen);
-});
-
-navbar.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navToggler.setAttribute("aria-expanded", "false");
-    navToggler.setAttribute("aria-label", "Open navigation");
-    navbar.classList.remove("is-open");
-  });
-});
-
-function updateHeader() {
-  header.classList.toggle("is-scrolled", window.scrollY > 8);
-}
-
-window.addEventListener("scroll", updateHeader, { passive: true });
-updateHeader();

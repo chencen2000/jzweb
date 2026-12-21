@@ -25,11 +25,23 @@ async function readAPI(path, signal) {
     base.host = location.host;
     base.protocol = location.protocol;
   }
-  const response = await fetch(new URL("/api/listings" + path, base), {
-    signal, cache: "no-store", headers: { Accept: "application/json" }
-  });
-  if (!response.ok) throw new Error(String(response.status));
-  return response.json();
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  const timer = setTimeout(cancel, 10000);
+  signal.addEventListener("abort", cancel, { once: true });
+  try {
+    const response = await fetch(new URL("/api/listings" + path, base), {
+      signal: controller.signal, cache: "no-store", headers: { Accept: "application/json" }
+    });
+    if (!response.ok) throw new Error(String(response.status));
+    return await response.json();
+  } catch (error) {
+    if (controller.signal.aborted && !signal.aborted) throw new Error("Request timed out");
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener("abort", cancel);
+  }
 }
 
 function append(parent, tag, text, className) {
@@ -90,8 +102,12 @@ async function showDetails(key) {
   } catch (error) {
     if (error.name === "AbortError") return;
     article.replaceChildren();
-    const message = error.message === "404" ? "This home is no longer available." : "Unable to load this home. Please try again.";
-    append(article, "h2", message, "message").id = "detail-title";
+    if (error.message === "404") {
+      append(article, "h2", "This home is no longer available.", "message").id = "detail-title";
+    } else {
+      dialog.close();
+      setMaintenance(true);
+    }
   }
 }
 
@@ -126,7 +142,20 @@ async function matchingHomes(params, signal) {
   return { ...data, total: matches.length, items: matches.slice(start, start + pageSize) };
 }
 
+function setMaintenance(unavailable) {
+  find("#maintenance").hidden = !unavailable;
+  filters.hidden = find(".summary").hidden = results.hidden = unavailable;
+  find("[data-listing-updated-at]").parentElement.hidden = unavailable;
+  if (unavailable) {
+    find("#pager").hidden = find("#retry").hidden = find("#notice").hidden = true;
+    find(".demo").hidden = true;
+    find("#maintenance").scrollIntoView({ block: "nearest" });
+    find("#maintenance button").focus({ preventScroll: true });
+  }
+}
+
 async function load(scroll = false) {
+  setMaintenance(false);
   request?.abort();
   request = new AbortController();
   const params = new URLSearchParams(activeQuery);
@@ -174,10 +203,12 @@ async function load(scroll = false) {
   } catch (error) {
     if (error.name === "AbortError") return;
     results.replaceChildren();
+    if (error.message !== "Waiting for sync") {
+      setMaintenance(true);
+      return;
+    }
     count.textContent = "Listings unavailable";
-    notice.textContent = error.message === "Waiting for sync"
-      ? "Waiting for the first listing update. Please try again shortly."
-      : "We couldn’t reach the listing service. Please try again or contact Jean.";
+    notice.textContent = "Waiting for the first listing update. Please try again shortly.";
     notice.hidden = find("#retry").hidden = false;
   }
 }
@@ -199,6 +230,7 @@ filters.addEventListener("reset", () => {
   applyFilters([]);
 });
 find("#sort").onchange = () => { offset = 0; load(); };
+find("#maintenance button").onclick = () => load();
 find("#retry").onclick = () => load();
 find("#prev").onclick = () => { offset -= pageSize; load(true); };
 find("#next").onclick = () => { offset += pageSize; load(true); };

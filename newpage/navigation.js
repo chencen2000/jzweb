@@ -3,17 +3,19 @@
 const header = document.querySelector("[data-header]");
 const navbar = document.querySelector("[data-navbar]");
 const navToggler = document.querySelector("[data-nav-toggler]");
+const openNavLabel = navToggler.getAttribute("aria-label");
+const closeNavLabel = document.documentElement.lang === "zh-Hans" ? "关闭导航" : "Close navigation";
 navToggler.addEventListener("click", () => {
   const isOpen = navToggler.getAttribute("aria-expanded") === "true";
   navToggler.setAttribute("aria-expanded", String(!isOpen));
-  navToggler.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+  navToggler.setAttribute("aria-label", isOpen ? openNavLabel : closeNavLabel);
   navbar.classList.toggle("is-open", !isOpen);
 });
 
 navbar.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     navToggler.setAttribute("aria-expanded", "false");
-    navToggler.setAttribute("aria-label", "Open navigation");
+    navToggler.setAttribute("aria-label", openNavLabel);
     navbar.classList.remove("is-open");
   });
 });

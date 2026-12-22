@@ -6,7 +6,9 @@ const { minPrice, maxPrice } = propertyForm.elements;
 
 function checkPrices() {
   const reversed = minPrice.valueAsNumber > maxPrice.valueAsNumber;
-  maxPrice.setCustomValidity(reversed ? "Maximum price must be at least the minimum price." : "");
+  const message = document.documentElement.lang === "zh-Hans"
+    ? "最高价不能低于最低价。" : "Maximum price must be at least the minimum price.";
+  maxPrice.setCustomValidity(reversed ? message : "");
 }
 
 propertyForm.addEventListener("input", checkPrices);

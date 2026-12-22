@@ -1,5 +1,6 @@
 "use strict";
 
+const chineseHome = document.documentElement.lang === "zh-Hans";
 const searchForm = document.querySelector("[data-tour-search]");
 const communitySelect = searchForm.querySelector('select[name="community"]');
 const tourCards = Array.from(document.querySelectorAll("[data-tour-card]"));
@@ -21,6 +22,12 @@ function filterTours(community) {
   tourGrid.hidden = visibleCount === 0;
   tourEmpty.hidden = visibleCount !== 0;
   tourStatus.hidden = false;
+  if (chineseHome) {
+    tourStatus.textContent = showAll
+      ? "共 " + visibleCount + " 个看房视频。"
+      : visibleCount ? community + " 有 " + visibleCount + " 个看房视频。" : community + " 暂无看房视频。";
+    return;
+  }
   tourStatus.textContent = showAll
     ? `Showing all ${visibleCount} home tours.`
     : visibleCount
@@ -42,8 +49,8 @@ const availability = readAPI("?limit=1", new AbortController().signal, 3500)
   .then(ok => {
     available = ok;
     if (!ok) {
-      propertyForm.querySelector("button").textContent = "Search Zillow ↗";
-      document.querySelector("[data-destination]").textContent = " on Zillow";
+      propertyForm.querySelector("button").textContent = chineseHome ? "在 Zillow 搜索 ↗" : "Search Zillow ↗";
+      document.querySelector("[data-destination]").textContent = chineseHome ? "在 Zillow 上" : " on Zillow";
     }
     return ok;
   });

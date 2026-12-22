@@ -139,6 +139,50 @@ select:focus-visible {
   gap: clamp(18px, 2.4vw, 34px);
 }
 
+.language-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.language-link:hover { background: var(--navy); color: white; }
+.header-inner:has(.language-link) { gap: 12px; }
+.header-inner:has(.language-link) .site-nav { margin-left: auto; }
+
+:lang(zh-Hans):is(h1, h2, h3, .hero h2, .property-hero h1, .profile-stat strong) {
+  letter-spacing: normal;
+  line-height: 1.28;
+}
+
+html[lang="zh-Hans"] .hero h2 span { display: block; font-size: .74em; margin-top: 6px; }
+@media (min-width: 961px) {
+  html[lang="zh-Hans"] .property-bar input { font-size: 14px; }
+}
+
+@media (min-width: 961px) and (max-width: 1120px) {
+  .header-inner:has(.language-link) .site-nav { gap: 12px; }
+  .header-inner:has(.language-link) .site-nav a { font-size: 13px; }
+}
+
+@media (max-width: 960px) {
+  .language-link { margin-left: auto; }
+  .nav-toggle { order: 1; }
+}
+
+@media (max-width: 420px) {
+  .header-inner:has(.language-link) .brand-caption { display: none; }
+  .language-link { padding-inline: 9px; }
+}
+
 .site-nav a {
   color: #41515e;
   font-size: 0.87rem;

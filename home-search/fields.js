@@ -6,8 +6,10 @@ const { minPrice, maxPrice } = propertyForm.elements;
 
 function checkPrices() {
   const reversed = minPrice.valueAsNumber > maxPrice.valueAsNumber;
-  const message = document.documentElement.lang === "zh-Hans"
-    ? "最高价不能低于最低价。" : "Maximum price must be at least the minimum price.";
+  const message = {
+    "zh-Hans": "最高价不能低于最低价。",
+    "zh-Hant": "最高價不能低於最低價。"
+  }[document.documentElement.lang] || "Maximum price must be at least the minimum price.";
   maxPrice.setCustomValidity(reversed ? message : "");
 }
 

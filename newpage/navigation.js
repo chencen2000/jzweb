@@ -4,7 +4,10 @@ const header = document.querySelector("[data-header]");
 const navbar = document.querySelector("[data-navbar]");
 const navToggler = document.querySelector("[data-nav-toggler]");
 const openNavLabel = navToggler.getAttribute("aria-label");
-const closeNavLabel = document.documentElement.lang === "zh-Hans" ? "关闭导航" : "Close navigation";
+const closeNavLabel = {
+  "zh-Hans": "关闭导航",
+  "zh-Hant": "關閉選單"
+}[document.documentElement.lang] || "Close navigation";
 navToggler.addEventListener("click", () => {
   const isOpen = navToggler.getAttribute("aria-expanded") === "true";
   navToggler.setAttribute("aria-expanded", String(!isOpen));

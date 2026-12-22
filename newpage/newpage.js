@@ -34,10 +34,51 @@ searchForm.addEventListener("submit", (event) => {
   toursSection.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-document.querySelectorAll("[data-community-filter]").forEach((button) => {
+// Check once per visit so an external search can open directly from the click.
+let available;
+const availability = readAPI("?limit=1", new AbortController().signal, 3500)
+  .then(data => Array.isArray(data.items) && Number.isInteger(data.total))
+  .catch(() => false)
+  .then(ok => {
+    available = ok;
+    if (!ok) {
+      propertyForm.querySelector("button").textContent = "Search Zillow ↗";
+      document.querySelector("[data-destination]").textContent = " on Zillow";
+    }
+    return ok;
+  });
+
+async function searchHomes(city) {
+  if (!propertyForm.reportValidity()) return;
+  const params = new URLSearchParams(new FormData(propertyForm));
+  if (city) params.set("city", city);
+  if (available === false) {
+    openZillow(params);
+    return;
+  }
+  // A click during the probe may lose popup permission while waiting.
+  if (!await availability) {
+    location.assign(zillowURL(params));
+    return;
+  }
+  const destination = new URL(propertyForm.action);
+  destination.search = params;
+  // Mark a user submission in case the API fails between pages.
+  destination.hash = "search";
+  location.assign(destination);
+}
+
+propertyForm.addEventListener("submit", event => {
+  event.preventDefault();
+  searchHomes();
+});
+
+document.querySelectorAll("[data-community-filter]").forEach(button => {
   button.addEventListener("click", () => {
-    communitySelect.value = button.dataset.communityFilter;
-    filterTours(communitySelect.value);
+    const city = button.dataset.communityFilter;
+    if (city !== "all") return searchHomes(city);
+    communitySelect.value = "all";
+    filterTours("all");
     toursSection.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });

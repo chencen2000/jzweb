@@ -15,6 +15,7 @@ layout: null
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="newpage/newpage.css?v={{ site.github.build_revision }}">
   <script src="newpage/navigation.js?v={{ site.github.build_revision }}" defer></script>
+  <script src="config.js?v={{ site.github.build_revision }}" defer></script>
   <script src="home-search/fields.js?v={{ site.github.build_revision }}" defer></script>
   <script src="newpage/newpage.js?v={{ site.github.build_revision }}" defer></script>
 </head>
@@ -68,6 +69,7 @@ layout: null
             Search
           </button>
         </form>
+        <p class="tour-invite">See a home you like? <a href="sms:+19258009999">Text Jean at (925) 800-9999</a> for a private tour.</p>
         <datalist id="cities">
           <option>Alameda</option><option>Berkeley</option><option>Danville</option><option>Dublin</option>
           <option>Fremont</option><option>Livermore</option><option>Oakland</option><option>Pleasanton</option><option>San Ramon</option>
@@ -180,16 +182,17 @@ layout: null
         <div class="communities-copy">
           <p class="eyebrow eyebrow-light">ROOTED IN THE EAST BAY</p>
           <h2>Rooted in the East Bay.</h2>
-          <p>Zillow lists Fremont, Livermore, Danville, Pleasanton, and Dublin as Jean's service areas. Featured home tours also visit San Ramon.</p>
+          <p>Choose a city to search homes<span data-destination></span> with your price, bedroom and bathroom filters.</p>
           <a class="button button-light" href="#home-tours">Explore home tours <span aria-hidden="true">→</span></a>
         </div>
-        <div class="community-list" aria-label="Service areas and featured tour communities">
+        <div class="community-list" aria-label="Search homes by city">
           <button type="button" data-community-filter="Fremont">Fremont <span>↗</span></button>
           <button type="button" data-community-filter="Livermore">Livermore <span>↗</span></button>
           <button type="button" data-community-filter="Danville">Danville <span>↗</span></button>
           <button type="button" data-community-filter="Pleasanton">Pleasanton <span>↗</span></button>
           <button type="button" data-community-filter="Dublin">Dublin <span>↗</span></button>
           <button type="button" data-community-filter="San Ramon">San Ramon <span>↗</span></button>
+          <p class="tour-invite">See a home you like? <a href="sms:+19258009999">Text Jean at (925) 800-9999</a> for a private tour.</p>
           <button class="community-all" type="button" data-community-filter="all">View all home tours <span>→</span></button>
         </div>
       </div>

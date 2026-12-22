@@ -16,34 +16,6 @@ let offset = 0;
 let request;
 let detailRequest;
 
-async function readAPI(path, signal) {
-  const base = new URL(window.APP_CONFIG.API_BASE_URL || location.origin);
-  const loopback = host => ["localhost", "127.0.0.1", "[::1]"].includes(host);
-  // The local preview proxies the SSH tunnel so the browser never needs CORS there.
-  if (loopback(base.hostname)) {
-    if (!loopback(location.hostname)) throw new Error("Local API disabled on public sites");
-    base.host = location.host;
-    base.protocol = location.protocol;
-  }
-  const controller = new AbortController();
-  const cancel = () => controller.abort();
-  const timer = setTimeout(cancel, 10000);
-  signal.addEventListener("abort", cancel, { once: true });
-  try {
-    const response = await fetch(new URL("/api/listings" + path, base), {
-      signal: controller.signal, cache: "no-store", headers: { Accept: "application/json" }
-    });
-    if (!response.ok) throw new Error(String(response.status));
-    return await response.json();
-  } catch (error) {
-    if (controller.signal.aborted && !signal.aborted) throw new Error("Request timed out");
-    throw error;
-  } finally {
-    clearTimeout(timer);
-    signal.removeEventListener("abort", cancel);
-  }
-}
-
 function append(parent, tag, text, className) {
   const element = document.createElement(tag);
   element.textContent = text;
@@ -142,19 +114,23 @@ async function matchingHomes(params, signal) {
   return { ...data, total: matches.length, items: matches.slice(start, start + pageSize) };
 }
 
+const searchButton = filters.querySelector('button[type="submit"]');
+const siteLabel = searchButton.textContent;
+
 function setMaintenance(unavailable) {
+  searchButton.textContent = unavailable ? "Search Zillow ↗" : siteLabel;
   find("#maintenance").hidden = !unavailable;
-  filters.hidden = find(".summary").hidden = results.hidden = unavailable;
+  find(".summary").hidden = results.hidden = unavailable;
   find("[data-listing-updated-at]").parentElement.hidden = unavailable;
   if (unavailable) {
     find("#pager").hidden = find("#retry").hidden = find("#notice").hidden = true;
     find(".demo").hidden = true;
     find("#maintenance").scrollIntoView({ block: "nearest" });
-    find("#maintenance button").focus({ preventScroll: true });
+    searchButton.focus({ preventScroll: true });
   }
 }
 
-async function load(scroll = false) {
+async function load(scroll = false, submitted = false) {
   setMaintenance(false);
   request?.abort();
   request = new AbortController();
@@ -177,7 +153,7 @@ async function load(scroll = false) {
     if (!data.updated) throw new Error("Waiting for sync");
     if (offset && offset >= data.total) {
       offset = 0;
-      return load(scroll);
+      return load(scroll, submitted);
     }
     updated.dateTime = data.updated;
     updated.textContent = dateFormat.format(new Date(data.updated));
@@ -205,6 +181,7 @@ async function load(scroll = false) {
     results.replaceChildren();
     if (error.message !== "Waiting for sync") {
       setMaintenance(true);
+      if (submitted) location.assign(zillowURL(activeQuery));
       return;
     }
     count.textContent = "Listings unavailable";
@@ -213,24 +190,31 @@ async function load(scroll = false) {
   }
 }
 
-function applyFilters(queryFields = new FormData(filters)) {
+function applyFilters(queryFields = new FormData(filters), submitted = false) {
   activeQuery = new URLSearchParams(queryFields);
   const query = activeQuery.toString();
   history.replaceState(null, "", location.pathname + (query ? "?" + query : ""));
   offset = 0;
-  load();
+  load(false, submitted);
 }
 
 filters.addEventListener("submit", event => {
   event.preventDefault();
-  applyFilters();
+  const fields = new FormData(filters);
+  if (!find("#maintenance").hidden) {
+    openZillow(fields);
+    return;
+  }
+  applyFilters(fields, true);
 });
 filters.addEventListener("reset", () => {
   find("#sort").value = "recent";
   applyFilters([]);
 });
 find("#sort").onchange = () => { offset = 0; load(); };
-find("#maintenance button").onclick = () => load();
+find("#maintenance button").onclick = () => {
+  if (filters.reportValidity()) applyFilters();
+};
 find("#retry").onclick = () => load();
 find("#prev").onclick = () => { offset -= pageSize; load(true); };
 find("#next").onclick = () => { offset += pageSize; load(true); };
@@ -241,5 +225,6 @@ for (const field of filters.querySelectorAll("input, select")) {
   if (!field.value || !field.validity.valid) field.value = "";
 }
 checkPrices();
-if (filters.reportValidity()) applyFilters();
+// applyFilters removes the one-time marker so reloads never auto-redirect.
+if (filters.reportValidity()) applyFilters(new FormData(filters), location.hash === "#search");
 else find("#count").textContent = "Check your price range";

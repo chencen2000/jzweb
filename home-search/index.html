@@ -58,10 +58,9 @@ layout: null
       <span class="demo" hidden>Demo listings · Not for sale</span>
     </div>
     <section id="maintenance" class="message" aria-labelledby="maintenance-title" hidden>
-      <h2 id="maintenance-title" role="alert">Under Construction</h2>
-      <p>Home search is temporarily unavailable. Please try again later or contact Jean for help.</p>
-      <button type="button" class="button button-primary">Try again</button>
-      <a class="button button-outline" href="../#contact">Contact Jean</a>
+      <h2 id="maintenance-title" role="status">Continue your search on Zillow</h2>
+      <p>Our listings are temporarily unavailable. Adjust your filters below and search Zillow in a new tab.</p>
+      <button type="button" class="button button-outline">Retry site search</button>
     </section>
     <form id="filters" data-property-search>
       <label>City<input name="city" type="search" placeholder="All cities" list="cities" maxlength="80"></label>
@@ -82,6 +81,7 @@ layout: null
       <button class="button button-primary" type="submit">Search homes <span aria-hidden="true">→</span></button>
       <button class="reset" type="reset">Reset</button>
     </form>
+    <p class="tour-invite">See a home you like? <a href="sms:+19258009999">Text Jean at (925) 800-9999</a> for a private tour.</p>
     <div class="summary">
       <h2 id="count" role="status">Loading homes…</h2>
       <select id="sort" aria-label="Sort homes">

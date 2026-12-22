@@ -26,7 +26,11 @@ GitHub Pages 从分支发布时由 Jekyll 将页面中的 `{{ site.github.build_
 
 ## Home Search 后端联调
 
-首页的 Find Your Dream Home 搜索栏通过 GET 将 city、minPrice、maxPrice、beds 和 baths 传到 Home Search，结果页回填条件并自动查询。首页导航的 Home Search 打开 `home-search/`。页面从根目录 [config.js](config.js) 读取 `window.APP_CONFIG.API_BASE_URL`，列表和详情共用此配置。请求使用 `GET /api/listings` 和 `GET /api/listings/{ListingKey}`，支持城市精确匹配、美元总价范围、最低卧室数和卫浴数、排序、分页及详情。现有后端处理城市、最高价和卧室数。指定最低价或卫浴数时，演示页面按每批 100 条读取后端匹配结果，补充过滤后再分页。正式大数据源上线前应将这两个条件移至后端。首页的视频看房筛选和 Featured Listings 保持独立。模拟房源插图来自 idxservice 的 frontend/public/art。
+后端可用时，首页的 Find Your Dream Home 搜索栏通过 GET 将 city、minPrice、maxPrice、beds 和 baths 传到 Home Search，结果页回填条件并自动查询。首页导航的 Home Search 打开 `home-search/`。页面从根目录 [config.js](config.js) 读取 `window.APP_CONFIG.API_BASE_URL`，列表和详情共用此配置。请求使用 `GET /api/listings` 和 `GET /api/listings/{ListingKey}`，支持城市精确匹配、美元总价范围、最低卧室数和卫浴数、排序、分页及详情。现有后端处理城市、最高价和卧室数。指定最低价或卫浴数时，演示页面按每批 100 条读取后端匹配结果，补充过滤后再分页。正式大数据源上线前应将这两个条件移至后端。首页的视频看房筛选和 Featured Listings 保持独立。模拟房源插图来自 idxservice 的 frontend/public/art。
+
+首页加载时用一条房源探测 API（超时 3.5 秒）。公网配置为回环地址时直接使用 Zillow，不访问访客电脑。后端不可用时，首页和 Home Search 的搜索按钮改为 Search Zillow，点击后在新标签打开。社区卡片替换城市，沿用其他筛选。探测尚未完成或站内提交时才断线会在当前标签跳转。直接打开 Home Search 时可修改条件或重试站内查询。正常的零结果不会触发外跳。
+
+外链仅传城市（默认加州）、美元价格上下限、最低卧室和卫浴数。Zillow 的 searchQueryState 参数可能随第三方页面调整，发布前可用 San Ramon 和指定预算核对落地页。短信入口使用 sms:+19258009999。视频筛选仍在 Home tours 区。
 
 1. 保持到 Ubuntu 后端的 SSH 隧道连接，在本机将 18000 转发到服务器的 127.0.0.1:8000。例如 `ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18000:127.0.0.1:8000 USER@SERVER`。若隧道已在运行，可跳过此步。
 2. 在项目根目录执行 `python scripts/preview_idx.py`（Python 3.9+）。若要连接本机的开发后端，改用 `python scripts/preview_idx.py --api-port 8000`。

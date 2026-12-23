@@ -8,7 +8,8 @@ import { Communities, Tours } from "@/components/community-tours";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CONTACT } from "@/lib/config";
-import { homeSearchPath } from "@/lib/paths";
+import { GUIDE } from "@/lib/guide-content";
+import { homeSearchPath, pagePath } from "@/lib/paths";
 import { CONTENT, type Locale } from "@/lib/content";
 
 const serviceIcons = [Home, TrendingUp, Compass, Gem];
@@ -150,6 +151,11 @@ export function HomePage({ locale }: { locale: Locale }) {
                     <span className="mt-8 text-xs tracking-[0.25em] text-gold">{card.kicker}</span>
                     <h3 className="mt-3 text-2xl leading-snug">{card.title}</h3>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{card.text}</p>
+                    {(i === 0 || i === 1 || i === 3) && (
+                      <Link href={pagePath(locale, i === 0 ? "buyers" : "sellers")} className="mt-6 text-sm text-gold hover:underline">
+                        {GUIDE[locale].learnMore} →
+                      </Link>
+                    )}
                     {card.link && (
                       <a href={`mailto:${CONTACT.email}`} className="mt-6 text-sm text-gold hover:underline">
                         {card.link} →

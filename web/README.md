@@ -34,7 +34,7 @@ Build-time `NEXT_PUBLIC_*` variables:
 `/setup-property-alerts` -> `/property-alert`; `/compass-concierge`, `/sample-page` -> `/`).
 The `/your-home-value` (embeds the CloudCMA widget iframe), `/contact` and `/property-alert` targets are ported\n(also under `/zh` and `/zh-hant`; copy in `lib/pages-content.ts`, components in `components/info-pages.tsx`).
 
-## IDX compliance
+`/buyers` and `/sellers` (legacy `/why-list-with-jean`, redirected) are ported too; copy in `lib/guide-content.ts`,\ncomponents in `components/guide-pages.tsx`. zh and zh-hant strings there are self-translated drafts.\n\n## IDX compliance
 
 The Bay East / CCAR / bridgeMLS disclaimer and logo from the old Home Search page are shown on every
 Home Search page (`components/idx-disclosure.tsx`). Keep that text in English and unmodified.

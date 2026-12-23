@@ -15,6 +15,9 @@ const legacyRedirects: [string, string][] = [
   ["/sold-homes", "/your-home-value"],
   ["/mortgage-tools", "/contact"],
   ["/setup-property-alerts", "/property-alert"],
+  ["/buyers/index.html", "/buyers"],
+  ["/why-list-with-jean", "/sellers"],
+  ["/why-list-with-jean/index.html", "/sellers"],
   ["/compass-concierge", "/"],
   ["/sample-page", "/"],
 ];

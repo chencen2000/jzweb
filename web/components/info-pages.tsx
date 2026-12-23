@@ -16,7 +16,7 @@ import {
 } from "@/lib/pages-content";
 import { pagePath } from "@/lib/paths";
 
-function Shell({
+export function Shell({
   locale,
   page,
   eyebrow,

@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/content";
 
-export type PageSlug = "" | "home-search" | "your-home-value" | "property-alert" | "contact";
+export type PageSlug = "" | "home-search" | "your-home-value" | "property-alert" | "contact" | "buyers" | "sellers";
 
 export type InfoContent = {
   footerLinks: { homeSearch: string; homeValue: string; alerts: string; contact: string };

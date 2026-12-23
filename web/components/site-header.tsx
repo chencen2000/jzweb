@@ -10,7 +10,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { LEGACY_BASE_URL } from "@/lib/config";
 import {
   LOCALES,
   LOCALE_HTML_LANG,
@@ -47,8 +46,8 @@ function navItems(locale: Locale, nav: Content["nav"]) {
   return [
     { label: nav.home, href: home },
     { label: nav.homeSearch, href: homeSearchPath(locale) },
-    { label: nav.buyers, href: `${LEGACY_BASE_URL}/buyers/` },
-    { label: nav.sellers, href: `${LEGACY_BASE_URL}/sellers/` },
+    { label: nav.buyers, href: pagePath(locale, "buyers") },
+    { label: nav.sellers, href: pagePath(locale, "sellers") },
     { label: nav.testimonials, href: `${home}#reviews` },
     { label: nav.videos, href: `${home}#home-tours` },
     { label: nav.contact, href: pagePath(locale, "contact") },

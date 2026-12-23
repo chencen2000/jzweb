@@ -248,10 +248,11 @@ html:lang(zh) .hero h2 span { display: block; font-size: .74em; margin-top: 6px;
 .property-hero {
   display: grid;
   place-items: center;
+  min-height: 450px;
   padding: clamp(20px, 3vh, 32px) 0;
   background:
     linear-gradient(180deg, rgba(12, 27, 53, .16), rgba(9, 26, 50, .42) 54%, rgba(15, 29, 52, .1)),
-    url("../wp-content/uploads/2021/11/f8-463692-481216-15.jpg") center 47% / cover;
+    url("../wp-content/uploads/2026/12/44-IMG_4425.jpg") center 47% / cover;
 }
 
 .property-hero h1 {
@@ -345,6 +346,7 @@ html:lang(zh) .hero h2 span { display: block; font-size: .74em; margin-top: 6px;
 .tours .search-wrap { padding-bottom: 28px; }
 
 @media (max-width: 960px) {
+  .property-hero { min-height: 500px; }
   .property-bar {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1px;
@@ -356,7 +358,7 @@ html:lang(zh) .hero h2 span { display: block; font-size: .74em; margin-top: 6px;
 }
 
 @media (max-width: 560px) {
-  .property-hero { padding: 16px 0; }
+  .property-hero { min-height: 670px; padding: 16px 0; }
   .property-hero h1 { font-size: clamp(25px, 7.5vw, 34px); margin-bottom: 12px; }
   .property-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .property-bar input[type="search"], .property-bar button { grid-area: auto / 1 / auto / -1; }

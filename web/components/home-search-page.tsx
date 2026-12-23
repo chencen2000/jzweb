@@ -9,7 +9,7 @@ export function HomeSearchPage({ locale }: { locale: Locale }) {
   const t = SEARCH_CONTENT[locale];
   return (
     <>
-      <SiteHeader locale={locale} content={c} page="search" />
+      <SiteHeader locale={locale} content={c} page="home-search" />
       <main className="container-page pb-20 pt-32">
         <p className="eyebrow">{t.eyebrow}</p>
         <h1 className="mb-8 mt-3 font-serif text-5xl md:text-6xl">

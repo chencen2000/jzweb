@@ -32,7 +32,7 @@ Build-time `NEXT_PUBLIC_*` variables:
 `next.config.ts` permanently redirects `/zh.html`, `/zh-hant.html`, `/index.html` and the old stubs
 (`/home-value`, `/sold-homes` -> `/your-home-value`; `/mortgage-tools` -> `/contact`;
 `/setup-property-alerts` -> `/property-alert`; `/compass-concierge`, `/sample-page` -> `/`).
-The `/your-home-value`, `/contact` and `/property-alert` targets are legacy pages not ported yet.
+The `/your-home-value` (embeds the CloudCMA widget iframe), `/contact` and `/property-alert` targets are ported\n(also under `/zh` and `/zh-hant`; copy in `lib/pages-content.ts`, components in `components/info-pages.tsx`).
 
 ## IDX compliance
 

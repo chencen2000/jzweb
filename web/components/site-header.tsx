@@ -19,10 +19,11 @@ import {
   type Content,
   type Locale,
 } from "@/lib/content";
-import { homeSearchPath } from "@/lib/paths";
+import type { PageSlug } from "@/lib/pages-content";
+import { homeSearchPath, pagePath } from "@/lib/paths";
 import { cn } from "@/lib/utils";
 
-export type PageKey = "home" | "search";
+
 
 export function Brand({ locale, label }: { locale: Locale; label: string }) {
   return (
@@ -50,7 +51,7 @@ function navItems(locale: Locale, nav: Content["nav"]) {
     { label: nav.sellers, href: `${LEGACY_BASE_URL}/sellers/` },
     { label: nav.testimonials, href: `${home}#reviews` },
     { label: nav.videos, href: `${home}#home-tours` },
-    { label: nav.contact, href: `${home}#contact` },
+    { label: nav.contact, href: pagePath(locale, "contact") },
   ];
 }
 
@@ -61,7 +62,7 @@ function LanguageSwitch({
   className,
 }: {
   locale: Locale;
-  page: PageKey;
+  page: PageSlug;
   label: string;
   className?: string;
 }) {
@@ -71,7 +72,7 @@ function LanguageSwitch({
         <span key={code} className="flex items-center">
           {i > 0 && <span aria-hidden="true" className="mx-1 text-gold/40">/</span>}
           <Link
-            href={page === "search" ? homeSearchPath(code) : LOCALE_PATH[code]}
+            href={pagePath(code, page)}
             lang={LOCALE_HTML_LANG[code]}
             hrefLang={LOCALE_HTML_LANG[code]}
             aria-current={code === locale ? "true" : undefined}
@@ -91,11 +92,11 @@ function LanguageSwitch({
 export function SiteHeader({
   locale,
   content,
-  page = "home",
+  page = "",
 }: {
   locale: Locale;
   content: Content;
-  page?: PageKey;
+  page?: PageSlug;
 }) {
   const items = navItems(locale, content.nav);
   return (
@@ -118,7 +119,7 @@ export function SiteHeader({
         <div className="flex items-center gap-3">
           <LanguageSwitch locale={locale} page={page} label={content.nav.language} className="hidden sm:flex" />
           <Button asChild size="sm" className="hidden rounded-none px-5 md:inline-flex">
-            <Link href={`${LOCALE_PATH[locale]}#contact`}>{content.nav.cta}</Link>
+            <Link href={pagePath(locale, "contact")}>{content.nav.cta}</Link>
           </Button>
           <Sheet>
             <SheetTrigger asChild>

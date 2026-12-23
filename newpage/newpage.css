@@ -252,7 +252,7 @@ html:lang(zh) .hero h2 span { display: block; font-size: .74em; margin-top: 6px;
   padding: clamp(20px, 3vh, 32px) 0;
   background:
     linear-gradient(180deg, rgba(12, 27, 53, .16), rgba(9, 26, 50, .42) 54%, rgba(15, 29, 52, .1)),
-    url("../wp-content/uploads/2026/12/44-IMG_4425.jpg") center 47% / cover;
+    url("../wp-content/uploads/2026/12/home-search-hero-bg.webp") center 47% / cover;
 }
 
 .property-hero h1 {

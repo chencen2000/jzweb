@@ -8,6 +8,7 @@ import { Communities, Tours } from "@/components/community-tours";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CONTACT } from "@/lib/config";
+import { homeSearchPath } from "@/lib/paths";
 import { CONTENT, type Locale } from "@/lib/content";
 
 const serviceIcons = [Home, TrendingUp, Compass, Gem];
@@ -43,7 +44,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   const c = CONTENT[locale];
 
   return (
-    <SearchProvider priceError={c.search.priceError}>
+    <SearchProvider priceError={c.search.priceError} searchPath={homeSearchPath(locale)}>
       <SiteHeader locale={locale} content={c} />
       <main>
         <section className="relative isolate overflow-hidden pt-[4.5rem]">

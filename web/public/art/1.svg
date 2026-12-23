@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 250">
+<rect width="500" height="250" fill="#bfdedc"/>
+<circle cx="260" cy="65" r="39" fill="#fff3ce"/>
+<path fill="#719992" d="M0 90Q100 94 230 160Q400 68 500 90V250H0"/>
+<path fill="#587767" d="M0 135Q165 119 500 176V250H0"/>
+<g fill="#214b45"><ellipse cx="67" cy="132" rx="23" ry="82"/><ellipse cx="418" cy="160" rx="21" ry="59"/><ellipse cx="453" cy="146" rx="18" ry="77"/></g>
+<g transform="translate(500) scale(-1 1)">
+<path fill="#faf3e4" d="M97 133H396V215H97Z"/>
+<path fill="#355966" d="M87 139L127 91H365L407 139Z"/>
+<path fill="#faf3e4" d="M121 215V103L205 40L289 103V215Z"/>
+<path stroke="#355966" stroke-width="10" fill="none" d="M108 110L205 34L301 110"/>
+<path fill="#2d5252" d="M150 131h34v52h-34zM204 131h47v84h-47zM310 150h65v33h-65z"/>
+<path stroke="#faf3e4" stroke-width="3" d="M167 131v52M150 150h34M342 150v33"/>
+<path fill="#edd9b5" d="M204 215H251L317 250H175Z"/>
+</g>
+<path fill="#284f40" d="M0 186Q62 169 91 200Q157 180 185 222H0M500 188Q411 150 371 197Q331 170 299 225H500"/>
+</svg>

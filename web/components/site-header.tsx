@@ -10,7 +10,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { HOME_SEARCH_URL, LEGACY_BASE_URL } from "@/lib/config";
+import { LEGACY_BASE_URL } from "@/lib/config";
 import {
   LOCALES,
   LOCALE_HTML_LANG,
@@ -19,7 +19,10 @@ import {
   type Content,
   type Locale,
 } from "@/lib/content";
+import { homeSearchPath } from "@/lib/paths";
 import { cn } from "@/lib/utils";
+
+export type PageKey = "home" | "search";
 
 export function Brand({ locale, label }: { locale: Locale; label: string }) {
   return (
@@ -42,7 +45,7 @@ function navItems(locale: Locale, nav: Content["nav"]) {
   const home = LOCALE_PATH[locale];
   return [
     { label: nav.home, href: home },
-    { label: nav.homeSearch, href: HOME_SEARCH_URL },
+    { label: nav.homeSearch, href: homeSearchPath(locale) },
     { label: nav.buyers, href: `${LEGACY_BASE_URL}/buyers/` },
     { label: nav.sellers, href: `${LEGACY_BASE_URL}/sellers/` },
     { label: nav.testimonials, href: `${home}#reviews` },
@@ -53,10 +56,12 @@ function navItems(locale: Locale, nav: Content["nav"]) {
 
 function LanguageSwitch({
   locale,
+  page,
   label,
   className,
 }: {
   locale: Locale;
+  page: PageKey;
   label: string;
   className?: string;
 }) {
@@ -66,7 +71,7 @@ function LanguageSwitch({
         <span key={code} className="flex items-center">
           {i > 0 && <span aria-hidden="true" className="mx-1 text-gold/40">/</span>}
           <Link
-            href={LOCALE_PATH[code]}
+            href={page === "search" ? homeSearchPath(code) : LOCALE_PATH[code]}
             lang={LOCALE_HTML_LANG[code]}
             hrefLang={LOCALE_HTML_LANG[code]}
             aria-current={code === locale ? "true" : undefined}
@@ -83,7 +88,15 @@ function LanguageSwitch({
   );
 }
 
-export function SiteHeader({ locale, content }: { locale: Locale; content: Content }) {
+export function SiteHeader({
+  locale,
+  content,
+  page = "home",
+}: {
+  locale: Locale;
+  content: Content;
+  page?: PageKey;
+}) {
   const items = navItems(locale, content.nav);
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/15 bg-ink/80 backdrop-blur-md">
@@ -103,7 +116,7 @@ export function SiteHeader({ locale, content }: { locale: Locale; content: Conte
         </nav>
 
         <div className="flex items-center gap-3">
-          <LanguageSwitch locale={locale} label={content.nav.language} className="hidden sm:flex" />
+          <LanguageSwitch locale={locale} page={page} label={content.nav.language} className="hidden sm:flex" />
           <Button asChild size="sm" className="hidden rounded-none px-5 md:inline-flex">
             <Link href={`${LOCALE_PATH[locale]}#contact`}>{content.nav.cta}</Link>
           </Button>
@@ -132,7 +145,7 @@ export function SiteHeader({ locale, content }: { locale: Locale; content: Conte
                   </SheetClose>
                 ))}
               </nav>
-              <LanguageSwitch locale={locale} label={content.nav.language} className="px-5 pt-6" />
+              <LanguageSwitch locale={locale} page={page} label={content.nav.language} className="px-5 pt-6" />
             </SheetContent>
           </Sheet>
         </div>

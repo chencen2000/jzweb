@@ -3,7 +3,8 @@
 First design draft of a rebuild with Next.js (App Router), TypeScript, Tailwind CSS and shadcn/ui.
 The existing static site in the repo root is untouched.
 
-Routes: `/` (English), `/zh` (Simplified Chinese), `/zh-hant` (Traditional Chinese).
+Routes: `/` (English), `/zh` (Simplified Chinese), `/zh-hant` (Traditional Chinese), plus
+`/home-search`, `/zh/home-search`, `/zh-hant/home-search` (client-side IDX search; see below).
 Copy lives in `lib/content.ts`; design tokens in `app/globals.css`.
 
 ## Run
@@ -21,10 +22,22 @@ npm run build && npm start
 Build-time `NEXT_PUBLIC_*` variables:
 
 - `NEXT_PUBLIC_API_BASE_URL` - IDX API, default `http://127.0.0.1:18000` (same as root `config.js`).
-  If `/api/listings` does not respond, the search bar falls back to a Zillow search.
-- `NEXT_PUBLIC_HOME_SEARCH_URL` - where the search bar hands off (default live Home Search).
+  If `/api/listings` does not respond, the search falls back to a Zillow search.
+  A loopback API is proxied same-origin through a Next rewrite (local preview only); a public API host must allow CORS.
 - `NEXT_PUBLIC_LEGACY_BASE_URL` - base for Buyers / Sellers placeholder links (default live site).
 - `NEXT_PUBLIC_SITE_URL` - canonical / hreflang base.
+
+## Legacy URL redirects
+
+`next.config.ts` permanently redirects `/zh.html`, `/zh-hant.html`, `/index.html` and the old stubs
+(`/home-value`, `/sold-homes` -> `/your-home-value`; `/mortgage-tools` -> `/contact`;
+`/setup-property-alerts` -> `/property-alert`; `/compass-concierge`, `/sample-page` -> `/`).
+The `/your-home-value`, `/contact` and `/property-alert` targets are legacy pages not ported yet.
+
+## IDX compliance
+
+The Bay East / CCAR / bridgeMLS disclaimer and logo from the old Home Search page are shown on every
+Home Search page (`components/idx-disclosure.tsx`). Keep that text in English and unmodified.
 
 ## Self-hosting
 

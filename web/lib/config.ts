@@ -3,10 +3,6 @@
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:18000";
 
-// Home Search is not ported yet; hand off to the existing static page.
-export const HOME_SEARCH_URL =
-  process.env.NEXT_PUBLIC_HOME_SEARCH_URL || "https://www.jeanzhu.com/home-search/";
-
 // Legacy (Divi/static) pages that are not part of this draft yet.
 export const LEGACY_BASE_URL = (
   process.env.NEXT_PUBLIC_LEGACY_BASE_URL || "https://www.jeanzhu.com"

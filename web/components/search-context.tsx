@@ -10,7 +10,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { API_BASE_URL, HOME_SEARCH_URL } from "@/lib/config";
+import { useRouter } from "next/navigation";
+import { readAPI } from "@/lib/idx";
 import { zillowURL, type SearchParams } from "@/lib/zillow";
 
 type Availability = "checking" | "up" | "down";
@@ -26,30 +27,11 @@ type Ctx = {
 
 const SearchContext = createContext<Ctx | null>(null);
 
-const isLoopback = (host: string) =>
-  ["localhost", "127.0.0.1", "[::1]", "::1"].includes(host);
-
 // Mirrors readAPI("?limit=1") in home-search/fields.js and the probe in newpage.js.
 async function probeAPI(signal: AbortSignal): Promise<boolean> {
   try {
-    const base = new URL(API_BASE_URL);
-    // A loopback API is only reachable from a developer's own machine.
-    if (isLoopback(base.hostname) && !isLoopback(location.hostname)) return false;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3500);
-    signal.addEventListener("abort", () => controller.abort(), { once: true });
-    try {
-      const response = await fetch(new URL("/api/listings?limit=1", base), {
-        signal: controller.signal,
-        cache: "no-store",
-        headers: { Accept: "application/json" },
-      });
-      if (!response.ok) return false;
-      const data = await response.json();
-      return Array.isArray(data.items) && Number.isInteger(data.total);
-    } finally {
-      clearTimeout(timer);
-    }
+    const data = await readAPI<{ items?: unknown; total?: unknown }>("?limit=1", signal, 3500);
+    return Array.isArray(data.items) && Number.isInteger(data.total);
   } catch {
     return false;
   }
@@ -58,14 +40,17 @@ async function probeAPI(signal: AbortSignal): Promise<boolean> {
 export function SearchProvider({
   children,
   priceError,
+  searchPath,
 }: {
   children: ReactNode;
   priceError: string;
+  searchPath: string;
 }) {
   const [filters, setFilters] = useState<SearchParams>({});
   const [available, setAvailable] = useState<Availability>("checking");
   const [tourCommunity, setTourCommunity] = useState("all");
   const probe = useRef<Promise<boolean> | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -99,13 +84,11 @@ export function SearchProvider({
         window.location.assign(zillowURL(params));
         return;
       }
-      const destination = new URL(HOME_SEARCH_URL);
-      destination.search = new URLSearchParams(params as Record<string, string>).toString();
-      // Mark a user submission in case the API fails between pages.
-      destination.hash = "search";
-      window.location.assign(destination);
+      const query = new URLSearchParams(params as Record<string, string>).toString();
+      // The "#search" marker flags a user submission in case the API fails on the next page.
+      router.push(`${searchPath}${query ? "?" + query : ""}#search`);
     },
-    [available, filters, priceError],
+    [available, filters, priceError, router, searchPath],
   );
 
   const value = useMemo(
